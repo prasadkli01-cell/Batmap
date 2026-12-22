@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mind map</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet"><style>body{margin:0}a{color:#F5C518}a:hover{color:#FFD84D}</style></helmet>
+<div data-stage="" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="width:390px;height:844px;position:relative;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#1D2650 0%,#0C1026 45%,#05060D 100%);color:#F4F5FB;font-family:Sora,system-ui,sans-serif">
+<h1 style="position:absolute;left:20px;top:28px;margin:0;font-size:22px;color:#FFE08A;text-shadow:0 0 22px rgba(245,190,30,0.45)">Exam revision</h1>
+<div style="position:absolute;left:20px;right:20px;top:72px;display:flex;gap:10px"><button onClick="{{ tidy }}" style="flex:1;height:44px;background:#171C36;border:1px solid rgba(255,205,80,0.35);border-radius:14px;color:#F4F5FB;font-family:inherit;font-size:14px">Tidy layout</button><button onClick="{{ shuffle }}" style="flex:1;height:44px;background:#171C36;border:1px solid rgba(255,205,80,0.35);border-radius:14px;color:#F4F5FB;font-family:inherit;font-size:14px">Random layout</button></div>
+<p style="position:absolute;left:20px;right:20px;top:124px;margin:0;font-size:12px;color:#AEB6D4;text-align:center">{{ hint }}</p>
+<svg aria-hidden="true" width="390" height="844" style="position:absolute;left:0;top:0;pointer-events:none" data-locked="true"><path d="{{ d0 }}" stroke="{{ c0 }}" stroke-width="3" fill="none"></path><path d="{{ d1 }}" stroke="{{ c1 }}" stroke-width="3" fill="none"></path><path d="{{ d2 }}" stroke="{{ c2 }}" stroke-width="3" fill="none"></path><path d="{{ d3 }}" stroke="{{ c3 }}" stroke-width="3" fill="none"></path><path d="{{ d4 }}" stroke="{{ c4 }}" stroke-width="3" fill="none"></path><path d="{{ d5 }}" stroke="{{ c5 }}" stroke-width="3" fill="none"></path><path d="{{ d6 }}" stroke="{{ c6 }}" stroke-width="3" fill="none"></path><path d="{{ d7 }}" stroke="{{ c7 }}" stroke-width="3" fill="none"></path></svg>
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="5">
+<div onPointerDown="{{ n.down }}" style="{{ n.style }}"><svg aria-hidden="true" width="130" height="56" viewBox="0 0 100 100" preserveAspectRatio="none" style="display:block;overflow:visible"><path d="{{ n.d }}" fill="{{ n.fill }}" stroke="{{ n.color }}" stroke-width="2" vector-effect="non-scaling-stroke"></path></svg><span style="position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;user-select:none">{{ n.label }}</span></div>
+</sc-for>
+<sc-for list="{{ dots }}" as="p" hint-placeholder-count="4"><div style="{{ p.style }}"></div></sc-for>
+<p style="position:absolute;left:20px;right:20px;bottom:84px;margin:0;font-size:12px;color:#AEB6D4;text-align:center">Selected shape: {{ shapeName }}</p>
+<div style="position:absolute;left:20px;right:20px;bottom:24px;display:flex;gap:8px"><button onClick="{{ add }}" style="flex:1;height:52px;background:linear-gradient(135deg,#FFE27A,#F5B50A);border:0;border-radius:14px;color:#14100A;font-family:inherit;font-size:14px;font-weight:700">+ Child</button><button onClick="{{ shape }}" style="flex:1;height:52px;background:#171C36;border:1px solid rgba(255,205,80,0.35);border-radius:14px;color:#F4F5FB;font-family:inherit;font-size:14px">Shape</button><button onClick="{{ connect }}" style="flex:1;height:52px;background:#171C36;border:1px solid rgba(255,205,80,0.35);border-radius:14px;color:#F4F5FB;font-family:inherit;font-size:14px">Connect</button><button onClick="{{ remove }}" style="flex:1;height:52px;background:#171C36;border:1px solid rgba(255,205,80,0.35);border-radius:14px;color:#F4F5FB;font-family:inherit;font-size:14px">Delete</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const SHAPES=[
+['Rounded','M14 0H86Q100 0 100 28V72Q100 100 86 100H14Q0 100 0 72V28Q0 0 14 0Z'],
+['Pill','M20 0H80C91 0 100 22 100 50S91 100 80 100H20C9 100 0 78 0 50S9 0 20 0Z'],
+['Box','M0 0H100V100H0Z'],
+['Oval','M50 0C78 0 100 22 100 50S78 100 50 100S0 78 0 50S22 0 50 0Z'],
+['Diamond','M50 0L100 50L50 100L0 50Z'],
+['Hexagon','M18 0H82L100 50L82 100H18L0 50Z'],
+['Octagon','M15 0H85L100 25V75L85 100H15L0 75V25Z'],
+['Arrow tag','M0 0H82L100 50L82 100H0Z']];
+const COLORS=['#FFC933','#4FD8FF','#B78CFF','#5CF2A6','#FF8FA3','#FF9F5A','#8FA8FF','#F27CF2','#C8F25C'];
+const W=130,H=56;
+const TIDY=[[130,394],[30,220],[230,220],[30,570],[230,570],[30,394],[230,394],[130,220],[130,570]];
+class Component extends DCLogic {
+  constructor(props){
+    super(props);
+    const names=['Biology','Cells','Genetics','Plants','Human body'];
+    this.state={sel:0,linking:false,
+      nodes:names.map((t,i)=>({id:i,label:t,x:TIDY[i][0],y:TIDY[i][1],s:i===0?1:0})),
+      links:[[0,1],[0,2],[0,3],[0,4]],next:5};
+    this.drag=null;
+  }
+  point(e){
+    const r=e.currentTarget.closest('[data-stage]').getBoundingClientRect();
+    const k=r.width/390||1;
+    return {x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k};
+  }
+  down(e,n){
+    const s=this.state;
+    if(s.linking&&s.sel!==n.id){
+      const has=s.links.some(l=>(l[0]===s.sel&&l[1]===n.id)||(l[1]===s.sel&&l[0]===n.id));
+      const links=has||s.links.length>=8?s.links:s.links.concat([[s.sel,n.id]]);
+      this.setState({links,linking:false,sel:n.id});
+      return;
+    }
+    const p=this.point(e);
+    this.drag={id:n.id,dx:p.x-n.x,dy:p.y-n.y};
+    if(e.currentTarget.setPointerCapture)e.currentTarget.setPointerCapture(e.pointerId);
+    this.setState({sel:n.id});
+  }
+  move(e){
+    if(!this.drag)return;
+    const p=this.point(e),d=this.drag;
+    const x=Math.max(6,Math.min(390-W-6,Math.round((p.x-d.dx)/10)*10));
+    const y=Math.max(150,Math.min(690-H,Math.round((p.y-d.dy)/10)*10));
+    this.setState({nodes:this.state.nodes.map(n=>n.id===d.id?{...n,x,y}:n)});
+  }
+  anchors(n){
+    return [{x:n.x+W/2,y:n.y,ux:0,uy:-1},{x:n.x+W/2,y:n.y+H,ux:0,uy:1},
+            {x:n.x,y:n.y+H/2,ux:-1,uy:0},{x:n.x+W,y:n.y+H/2,ux:1,uy:0}];
+  }
+  path(a,b){
+    let best=null;
+    this.anchors(a).forEach(p=>this.anchors(b).forEach(q=>{
+      const d=Math.hypot(p.x-q.x,p.y-q.y);
+      const facing=(q.x-p.x)*p.ux+(q.y-p.y)*p.uy>0&&(p.x-q.x)*q.ux+(p.y-q.y)*q.uy>0;
+      const cost=d+(facing?0:400);
+      if(!best||cost<best.cost)best={p,q,d,cost};
+    }));
+    const {p,q,d}=best,k=d*0.4;
+    return `M${p.x} ${p.y} C${p.x+p.ux*k} ${p.y+p.uy*k} ${q.x+q.ux*k} ${q.y+q.uy*k} ${q.x} ${q.y}`;
+  }
+  tidy(){this.setState({nodes:this.state.nodes.map((n,i)=>({...n,x:TIDY[i][0],y:TIDY[i][1]}))});}
+  shuffle(){
+    const cells=TIDY.slice();
+    for(let i=cells.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cells[i],cells[j]]=[cells[j],cells[i]];}
+    this.setState({nodes:this.state.nodes.map((n,i)=>({...n,x:cells[i][0],y:cells[i][1]}))});
+  }
+  add(){
+    const s=this.state;
+    if(s.nodes.length>=9||s.links.length>=8)return;
+    const free=TIDY.find(c=>!s.nodes.some(n=>Math.abs(n.x-c[0])<W&&Math.abs(n.y-c[1])<H+20))||[130,480];
+    const n={id:s.next,label:'New idea',x:free[0],y:free[1],s:0};
+    this.setState({nodes:s.nodes.concat([n]),links:s.links.concat([[s.sel,n.id]]),sel:n.id,next:s.next+1});
+  }
+  shape(){const s=this.state;this.setState({nodes:s.nodes.map(n=>n.id===s.sel?{...n,s:(n.s+1)%SHAPES.length}:n)});}
+  remove(){
+    const s=this.state;
+    if(s.sel===0)return;
+    this.setState({nodes:s.nodes.filter(n=>n.id!==s.sel),links:s.links.filter(l=>l[0]!==s.sel&&l[1]!==s.sel),sel:0,linking:false});
+  }
+  renderVals(){
+    const s=this.state,by={};
+    s.nodes.forEach(n=>by[n.id]=n);
+    const sel=by[s.sel]||s.nodes[0];
+    const out={
+      nodes:s.nodes.map(n=>{
+        const c=COLORS[n.id%COLORS.length];
+        return {label:n.label,d:SHAPES[n.s][1],color:c,fill:n.id===s.sel?'#2A3260':'#121730',
+          style:`position:absolute;left:${n.x}px;top:${n.y}px;width:${W}px;height:${H}px;touch-action:none;cursor:grab;filter:drop-shadow(0 0 ${n.id===s.sel?10:4}px ${c})`,
+          down:e=>this.down(e,n)};
+      }),
+      dots:this.anchors(sel).map(a=>({style:`position:absolute;left:${a.x-5}px;top:${a.y-5}px;width:10px;height:10px;border-radius:5px;background:#FFE08A;pointer-events:none`})),
+      move:e=>this.move(e),up:()=>{this.drag=null;},
+      tidy:()=>this.tidy(),shuffle:()=>this.shuffle(),add:()=>this.add(),shape:()=>this.shape(),remove:()=>this.remove(),
+      connect:()=>this.setState({linking:!s.linking}),
+      shapeName:SHAPES[sel.s][0],
+      hint:s.linking?'Tap another box to connect it':'Drag any box. Lines snap to its nearest point.'
+    };
+    for(let i=0;i<8;i++){
+      const l=s.links[i];
+      out['d'+i]=l?this.path(by[l[0]],by[l[1]]):'M0 0';
+      out['c'+i]=l?COLORS[l[1]%COLORS.length]:'transparent';
+    }
+    return out;
+  }
+}
+</script>
+</body>
+</html>

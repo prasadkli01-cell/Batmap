@@ -1,0 +1,116 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "1. Home"
+    },
+    {
+      "file": "Map.dc.html",
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "2. Mind map (tap play)",
+      "is_interactive": true
+    },
+    {
+      "file": "Note.dc.html",
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "3. Node note"
+    },
+    {
+      "file": "Backup.dc.html",
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "4. Backup"
+    },
+    {
+      "file": "Themes.dc.html",
+      "x": 0,
+      "y": 964,
+      "w": 390,
+      "h": 844,
+      "title": "5. Themes"
+    },
+    {
+      "file": "Study.dc.html",
+      "x": 470,
+      "y": 964,
+      "w": 390,
+      "h": 844,
+      "title": "6. Study mode"
+    },
+    {
+      "file": "Templates.dc.html",
+      "x": 940,
+      "y": 964,
+      "w": 390,
+      "h": 844,
+      "title": "7. Templates"
+    },
+    {
+      "file": "Focus.dc.html",
+      "x": 1410,
+      "y": 964,
+      "w": 390,
+      "h": 844,
+      "title": "8. Focus and voice"
+    },
+    {
+      "file": "More.dc.html",
+      "x": 1880,
+      "y": 964,
+      "w": 390,
+      "h": 844,
+      "title": "9. Lock and widget"
+    },
+    {
+      "file": "NewEditor.dc.html",
+      "x": 0,
+      "y": 1928,
+      "w": 390,
+      "h": 844,
+      "title": "10. New editor (approve)"
+    },
+    {
+      "file": "Sidebar.dc.html",
+      "x": 470,
+      "y": 1928,
+      "w": 390,
+      "h": 844,
+      "title": "11. Sidebar (approve)"
+    },
+    {
+      "file": "Artboard-a9t7.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 800,
+      "h": 600,
+      "title": "Artboard 1",
+      "page": "page-etj7j3",
+      "handmade": true
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    },
+    {
+      "id": "page-etj7j3",
+      "name": "Page 2"
+    }
+  ]
+}
