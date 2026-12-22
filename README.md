@@ -1,46 +1,46 @@
-# BatMap
+# BatMap — GitHub-ready app prototype
 
-Mobile-first mind-mapping app sketches designed on a 390×844 canvas with a dark-navy and gold theme (`Sora`).
+This repository contains the exported BatMap UI prototype and its browser runtime. The existing screen designs and visual style have been preserved.
 
-## Live Preview (GitHub Pages)
+## Project status
 
-1. Upload all files from this folder (including `.nojekyll` and `_runtime/`) to your GitHub repository.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, choose `main` and `/ (root)`, and click **Save**.
-4. Open the generated GitHub Pages URL to browse and interact with all screens via `index.html`.
+This is a **design/browser prototype**, not a complete native Android application. The exported screens are primarily visual mockups; buttons and features such as real mind-map editing, persistent storage, Google Drive backup, app lock, and study workflows may need implementation before production use.
 
-> **Important:** Keep the `.nojekyll` file in the root of your repository. Without it, GitHub Pages ignores folders starting with `_` (like `_runtime/`), which are required to render the `.dc.html` screens.
+## Files
 
-## Screens
+- `index.html` — GitHub Pages entry point (Home screen)
+- `Main.dc.html` — Home screen
+- `Map.dc.html` — Mind map screen
+- `NewEditor.dc.html` — Editor screen
+- `Note.dc.html` — Node note screen
+- `Backup.dc.html` — Backup screen
+- `Themes.dc.html` — Theme selection screen
+- `Study.dc.html` — Study mode
+- `Templates.dc.html` — Templates screen
+- `Focus.dc.html` — Focus mode
+- `More.dc.html` — Lock and widget screen
+- `Sidebar.dc.html` — App menu
+- `Artboard-a9t7.dc.html` — Additional artboard
+- `canvas.json` — Exported canvas layout data
+- `_runtime/` — Runtime scripts required by the exported screens
 
-| # | Screen | File | Notes |
-|---|--------|------|-------|
-| 1 | Home | `Main.dc.html` | Map list, search bar, backup status, `+ New map` |
-| 2 | Mind map | `Map.dc.html` | Interactive drag-and-snap nodes, 8 shapes, connectors, Tidy/Random layout |
-| 3 | Node note | `Note.dc.html` | Note body, checklist, attached image slot, actions |
-| 4 | Backup | `Backup.dc.html` | Google Drive status, OneDrive/Dropbox placeholders, backup toggles |
-| 5 | Themes | `Themes.dc.html` | Midnight gold, AMOLED black, Gold comic, Clean light, Blueprint |
-| 6 | Study mode | `Study.dc.html` | Flashcard review UI with Again / Got it buttons |
-| 7 | Templates | `Templates.dc.html` | Exam revision, Project plan, Video script, Blank map |
-| 8 | Focus and voice | `Focus.dc.html` | Branch dimming and voice capture trigger |
-| 9 | Lock and widget | `More.dc.html` | PIN/fingerprint lock and daily idea home widget preview |
-| 10 | New editor *(approve)* | `NewEditor.dc.html` | Dotted canvas, top bar, floating zoom/lock stack, bottom toolbar |
-| 11 | Sidebar *(approve)* | `Sidebar.dc.html` | Slide-out drawer linking to tools and backup actions |
+## Run locally
 
-## Local Viewing
-
-Start a local web server in this folder and open `index.html`:
+Use a local web server from this folder, then visit `http://localhost:8000`:
 
 ```bash
-python3 -I -m http.server 8000
+python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000` in your browser. Opening `.dc.html` files directly with `file://` may be blocked by browser security rules.
+## Publish with GitHub Pages
 
-## Project Files
+1. Create a GitHub repository (for example, `batmap-app`).
+2. Upload all files and folders in this project to the repository root. Keep the `_runtime` folder intact.
+3. In GitHub, open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select the `main` branch and `/ (root)`, then save.
+6. GitHub Pages will provide a public website URL after deployment.
 
-- `index.html` — Interactive gallery viewer for all screens
-- `*.dc.html` — Individual app screen sketches (plus `Artboard-a9t7.dc.html` from Page 2)
-- `canvas.json` — Canvas layout metadata (pages and artboard coordinates)
-- `_runtime/` — Local React runtime required by the `.dc.html` files
-- `.nojekyll` — Ensures GitHub Pages serves `_runtime/` properly
+## Android app note
+
+GitHub Pages hosts the browser prototype as a website. To produce an installable Android APK or Play Store release, the UI must be packaged in an Android project (such as a WebView/PWA wrapper) and app functionality, storage, permissions, and release configuration must be tested separately.
