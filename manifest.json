@@ -1,0 +1,25 @@
+{
+  "name": "BatMap",
+  "short_name": "BatMap",
+  "description": "Mobile-first mind-mapping app with nodes, notes, study flashcards, and focus mode.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#05060D",
+  "theme_color": "#0C1026",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
